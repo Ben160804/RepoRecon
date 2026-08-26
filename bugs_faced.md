@@ -2,7 +2,7 @@
 
 A running log of real bugs hit during Week 1 tree ingestion. Each entry has: symptom, root cause, fix, lines/files. This file is NOT a TODO — it's a record. Append-only; new bugs go at the bottom.
 
-
+---
 
 ## BUG-005 — `repos_route` returns `[]` forever (logic error)
 
