@@ -1,0 +1,6 @@
+.env
+__pycache__/
+.venv/
+capstone_pipeline_sketch.md
+gh_trending.py
+STATE.md
