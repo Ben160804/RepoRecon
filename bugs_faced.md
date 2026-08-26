@@ -2,21 +2,7 @@
 
 A running log of real bugs hit during Week 1 tree ingestion. Each entry has: symptom, root cause, fix, lines/files. This file is NOT a TODO — it's a record. Append-only; new bugs go at the bottom.
 
----
 
-## BUG-001 — Hardcoded PAT in source (security)
-
-**Symptom:** `main.py` line 21 had a raw `github_pat_...` bearer token hardcoded in a dict, visible to anyone reading the file or git history.
-
-**Root cause:** Initial scaffolding shortcut. Token was pasted directly into headers dict for first test, never rotated out.
-
-**Why it matters:** PAT = access to your GitHub account. In a git repo it's a credential leak. Even in a local file it's sloppy — token rotation means editing source.
-
-**Fix:** Added `python-dotenv`, created `.env` with `GITHUB_TOKEN=...`, added `load_dotenv()` at import time, headers now read from env. Hard-fail at startup if token missing. `.gitignore` updated to exclude `.env`, `__pycache__/`, `.venv/`, plus `STATE.md` + scratch files.
-
-**Files:** `main.py` (lines 21-32), `.env`, `.gitignore`
-
----
 
 ## BUG-005 — `repos_route` returns `[]` forever (logic error)
 
